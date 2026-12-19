@@ -11,8 +11,7 @@ import { logout } from "./services/auth-service";
 export default function App() {
   const [token, setToken] = useState(null);
   function startSession(data) {
-    // TODO 2.2: Guarda data.accessToken en el estado. Las rutas de abajo se encargan de navegar.
-    throw new Error("Guarda el token en App");
+    setToken(data);
   }
   function clearSession() {
     // TODO 5.3: Vacía el token. También reutilizaremos esta función en la iteración 6.

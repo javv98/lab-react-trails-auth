@@ -13,15 +13,44 @@ function validToken(request) {
 }
 export const handlers = [
   http.post("/api/login", async ({ request }) => {
-    // TODO 1.1: Lee el JSON. Faltan campos → 400. Credenciales incorrectas → 401.
-    // Si coinciden con un usuario, devuelve { accessToken } usando createSession().
-    return error(501, "Completa el login en MSW");
+    const {email, password} = await request.json()
+    if (!email || !password) {
+      return error(400, "Faltan campos obligatorios")
+    }
+
+    const user = users.find((user) => {
+      return user.email === email && user.password === password
+    })
+
+    if (!user) {
+      return error(401, "Usuario no encontrado")
+    }
+
+    const accessToken = createSession()
+
+    return HttpResponse.json({accessToken}, {status: 200})
+
+    ;
   }),
+
   http.post("/api/register", async ({ request }) => {
-    // TODO 1.2: Lee name, email y password. Faltan campos → 400. Email repetido → 409.
-    // Añade el usuario y devuelve { accessToken } con estado 201.
-    return error(501, "Completa el registro en MSW");
+    const {name, email, password} = await request.json()
+
+    if (!name || !email || !password) {
+      return error(400, "Faltan campos")
+    }
+
+    if (users.some((user) => user.email === email)) {
+      return error(409, "Email repetido")
+    }
+    
+    users.push({name: name, email: email, password: password})
+
+    const accessToken = createSession()
+
+    return HttpResponse.json({accessToken}, {status: 201});
   }),
+
   http.get("/api/trails", ({ request }) => {
     // TODO 4.3: Si validToken(request) falla, devuelve un 401 antes de enviar datos.
 

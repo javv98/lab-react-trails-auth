@@ -2,7 +2,10 @@ import axios from "axios";
 export const api = axios.create({ baseURL: "/api" });
 
 export async function privateRequest(config, { token, onUnauthorized }) {
-  // TODO 4.1: Añade config.headers con Authorization y el token en formato Bearer.
+  config.headers = {
+    ...config.headers,
+    Authorization: `Bearer ${token}`
+  }
 
   try {
     const response = await api.request(config);
